@@ -24,5 +24,5 @@ const FRUTAS={
 };
 function line2(k,d){k.strokeStyle=TRACO;k.lineWidth=5;k.lineCap='round';k.stroke(new Path2D(d))}
 const FK=Object.keys(FRUTAS),_sp={};
-function fruta(k,tipo,x,y,t){const px=Math.ceil(t*DPR/8)*8,id=tipo+px;let c=_sp[id];if(!c){c=_sp[id]=document.createElement('canvas');c.width=c.height=px;const q=c.getContext('2d');q.scale(px/100,px/100);q.lineJoin=q.lineCap='round';FRUTAS[tipo].f(q)}k.drawImage(c,x-t/2,y-t/2,t,t)}
-const frutaImg=(tipo,t=48)=>{const c=document.createElement('canvas');c.width=c.height=t*2;const q=c.getContext('2d');q.scale(t/50,t/50);q.lineJoin=q.lineCap='round';FRUTAS[tipo].f(q);return c.toDataURL()};
+function fruta(k,tipo,x,y,t){const px=Math.ceil(t*DPR/8)*8,id=tipo+px;let c=_sp[id];if(!c){c=_sp[id]=document.createElement('canvas');c.width=c.height=px;const q=c.getContext('2d');q.scale(px/108,px/108);q.translate(4,6);q.lineJoin=q.lineCap='round';FRUTAS[tipo].f(q)}k.drawImage(c,x-t/2,y-t/2,t,t)}
+const frutaImg=(tipo,t=48)=>{const c=document.createElement('canvas');c.width=c.height=t*2;const q=c.getContext('2d');q.scale(t/54,t/54);q.translate(4,6);q.lineJoin=q.lineCap='round';FRUTAS[tipo].f(q);return c.toDataURL()};

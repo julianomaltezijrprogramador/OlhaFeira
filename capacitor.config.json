@@ -1,0 +1,7 @@
+{
+  "appId": "com.tzsolucoes.olhaafeira",
+  "appName": "Olha a Feira!",
+  "webDir": "www",
+  "backgroundColor": "#7cc4e8",
+  "android": { "allowMixedContent": false }
+}

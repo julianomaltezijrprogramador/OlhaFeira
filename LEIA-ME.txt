@@ -1,0 +1,35 @@
+OLHA A FEIRA! - PROJETO ANDROID
+
+O QUE INSTALAR
+- Node.js 24 ou mais novo
+- Android Studio atualizado (já traz o Java e baixa o SDK que faltar)
+
+GERAR O APP DE TESTE
+1. Extraia a pasta em um caminho curto, por exemplo C:\olhaafeira
+2. Abra o prompt nessa pasta e rode:   npm install
+3. Depois:                             npx cap sync android
+4. No Android Studio, abra a pasta "android" e espere o Gradle terminar
+5. Ligue o celular com depuração USB e clique em Run
+
+MUDOU ALGO DO JOGO?
+Os arquivos do jogo ficam em "www". Depois de mexer, rode: npx cap sync android
+
+ANÚNCIOS
+- Versão de teste (Run / debug): sempre anúncios de demonstração do Google. Pode clicar.
+- Versão da loja (release assinada): usa os seus blocos. NÃO clique nos anúncios dela.
+  Antes de testar a versão da loja, cadastre o seu celular no AdMob em
+  Configurações > Dispositivos de teste.
+- Os códigos ficam em www/anuncio.js e android/app/src/main/res/values/strings.xml
+
+ANTES DE PUBLICAR
+1. Em www/privacidade.html, troque RESPONSAVEL_AQUI e EMAIL_AQUI e rode npx cap sync android
+2. Coloque essa mesma página em um site: a Play Store pede o endereço dela
+3. Android Studio > Build > Generate Signed App Bundle > release
+4. Guarde o arquivo da chave e as senhas em lugar seguro, com cópia
+5. A cada nova versão, aumente versionCode e versionName em android/app/build.gradle
+6. Na Play Console, marque que o app tem anúncios e usa ID de publicidade
+
+app-ads.txt (no site de desenvolvedor cadastrado na Play Store):
+google.com, pub-1402876948452773, DIRECT, f08c47fec0942fa0
+
+A pasta "loja" tem o ícone 512x512 e a imagem de destaque 1024x500.
