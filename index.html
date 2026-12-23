@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Olha a Feira!</title>
+<meta name="claude:search" content="Jogo de puzzle em português para celular: separe as frutas nos caixotes de uma feira livre brasileira e venda para a fila de fregueses. Tem fases em seis cidades, desafio diário igual para todos, álbum de frutas e loja de toldos. Também conhecido como jogo de organizar, sort puzzle ou jogo de feira.">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2")}@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(baloo.woff2) format("woff2")}
+:root{color-scheme:light;--tinta:#4a2a1a;--papel:#fff8e8;--verm:#d9342b;--verde:#2f8f4a;--sol:#ffc52e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#7cc4e8;color:var(--tinta);font:700 16px/1.35 "Baloo 2",system-ui,sans-serif;touch-action:manipulation}
+#app{position:fixed;inset:0;max-width:560px;margin:auto;overflow:hidden}canvas#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #0f6fae;outline-offset:2px}
+.hud{position:absolute;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+.pil{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;height:44px;padding:0 12px;display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;box-shadow:0 3px 0 var(--tinta)}
+.pil svg,.pil img{width:24px;height:24px}.pil.fase{flex:1;justify-content:center;min-width:0;white-space:nowrap}.rd{width:44px;padding:0;justify-content:center;flex:none}
+.usa{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.usa button{position:relative;height:62px;border:3px solid var(--tinta);border-radius:16px;background:var(--papel);box-shadow:0 4px 0 var(--tinta);display:grid;place-items:center;align-content:center;font-size:13.5px;line-height:1.1;gap:2px;padding:0}
+.usa svg{width:26px;height:26px}.usa button:active,.bt:active,.pil:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}.usa i{position:absolute;top:-9px;right:-4px;min-width:26px;height:24px;padding:0 6px;border-radius:12px;border:2.5px solid var(--tinta);background:var(--sol);font-style:normal;font-size:13px;line-height:19px;font-weight:800}.usa i.v{background:#7b3fa0;color:#fff}
+.usa button:disabled{opacity:.5}
+.tela{position:absolute;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}.tela.on{display:block}
+.fundo{background:#24140ccc}.cx{background:var(--papel);border:4px solid var(--tinta);border-radius:24px;padding:20px 18px;max-width:400px;margin:auto;text-align:center;box-shadow:0 7px 0 var(--tinta)}.meio.on{display:grid;align-items:center}
+h1,h2,h3{font-family:"Lilita One","Baloo 2",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h2{font-size:31px}h3{font-size:21px}
+p{margin:8px 0;font-weight:500}.bt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:11px;padding:6px 14px;border:3.5px solid var(--tinta);border-radius:17px;background:var(--papel);box-shadow:0 5px 0 var(--tinta);font-size:19px;font-weight:800;text-decoration:none;color:var(--tinta)}
+.bt.p{background:var(--verde);color:#fff}.bt.z{background:#25b35c;color:#fff}.bt.a{background:#7b3fa0;color:#fff}.bt svg{width:25px;height:25px;flex:none}.bt.sim{border:0;box-shadow:none;background:none;min-height:44px;font-size:16px;text-decoration:underline}
+/* capa */
+#capa{padding:0;overflow:hidden}#capa.on{display:block}#capa .baixo{position:absolute;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:auto}
+.placa{position:absolute;left:0;right:0;top:calc(7% + env(safe-area-inset-top));text-align:center;pointer-events:none}.placa h1{font-size:clamp(58px,19vw,92px);line-height:.86;color:#fff;-webkit-text-stroke:12px var(--tinta);paint-order:stroke fill;transform:rotate(-4deg);filter:drop-shadow(0 7px 0 #0003)}.placa h1 b{font-weight:400;color:var(--sol);display:block}
+.dupla{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.dupla .bt{flex-direction:column;gap:3px;font-size:15px;min-height:72px}
+/* listas */
+.lista{max-width:460px;margin:auto}.topo{display:flex;align-items:center;gap:12px;margin-bottom:14px}.topo h2{flex:1;color:#fff}.verm{background:var(--verm)}.azul{background:#0f6fae}.roxo{background:#5b2a78}
+.cid{display:flex;gap:12px;align-items:center;background:var(--papel);border:3.5px solid var(--tinta);border-radius:18px;padding:9px;margin-bottom:12px;width:100%;text-align:left}.cid canvas{width:104px;height:72px;border-radius:10px;border:2.5px solid var(--tinta);flex:none}.cid.x{opacity:.62}.cid div{flex:1;min-width:0}.barra{height:13px;border-radius:9px;border:2.5px solid var(--tinta);background:#ecdcc0;margin-top:6px;overflow:hidden}.barra i{display:block;height:100%;background:var(--sol)}
+.alb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.alb button{background:var(--papel);border:3px solid var(--tinta);border-radius:16px;padding:9px 4px;text-align:center;font-size:15px;line-height:1.2}.alb img{width:58px;height:58px;display:block;margin:0 auto 3px}.alb .x img{filter:brightness(0) opacity(.28)}.alb small{display:block;font-weight:500;font-size:13px}
+.loja .bt{min-height:44px;margin:0;width:auto;font-size:16px;flex:none}.toldo{width:74px;height:54px;border-radius:9px;border:2.5px solid var(--tinta);flex:none}
+.placar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.placar div{background:#fbe6b8;border-radius:13px;padding:8px 4px;font-size:13.5px;font-weight:500;line-height:1.15}.placar b{display:block;font-size:23px;font-weight:800}
+.quad{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:12px 0}.quad i{width:28px;height:28px;border-radius:7px;border:2.5px solid var(--tinta)}
+.lig{display:flex;justify-content:space-between;align-items:center;min-height:52px;width:100%;background:none;border:0;border-bottom:2px solid #ead7b4;font-size:18px;padding:0 4px}.lig i{width:54px;height:31px;border-radius:20px;border:3px solid var(--tinta);background:#d8c8b0;position:relative}.lig i::after{content:"";position:absolute;width:19px;height:19px;top:3px;left:4px;border-radius:50%;background:var(--tinta);transition:left .15s}.lig.on i{background:#8fd18a}.lig.on i::after{left:26px}
+#ad{background:#1c1c22;color:#fff;text-align:center;z-index:9}#ad .vid{width:min(100%,320px);aspect-ratio:9/12;margin:0 auto 16px;border-radius:18px;background:repeating-linear-gradient(45deg,#33333c 0 18px,#3d3d48 18px 36px);display:grid;place-content:center;padding:20px}
+#aviso{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) scale(.8);background:var(--tinta);color:#fff;border-radius:14px;padding:8px 14px;font-size:15px;opacity:0;transition:.18s;pointer-events:none;text-align:center;width:max-content;max-width:86%;z-index:10}#aviso.on{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"><canvas id="cv" aria-label="Barraca com caixotes de frutas"></canvas>
+<div id="jogo" hidden><div class="hud"><button class="pil rd" id="bMenu" aria-label="Voltar ao início"></button><div class="pil fase" id="fase"></div><div class="pil"><span id="icM" style="display:contents"></span><span id="moe">0</span></div></div>
+<div class="usa"><button id="uV"></button><button id="uD"></button><button id="uE"></button><button id="uC"></button></div></div>
+<section class="tela" id="capa"><div class="placa"><h1>Olha a <b>Feira!</b></h1></div><div class="baixo"><button class="bt p" id="cJ" style="min-height:64px;font-size:24px"></button><button class="bt" id="cD" style="background:var(--sol)"></button><div class="dupla"><button class="bt" id="cV"></button><button class="bt" id="cA"></button><button class="bt" id="cL"></button></div></div></section>
+<section class="tela azul" id="viagem"></section><section class="tela roxo" id="album"></section><section class="tela verm loja" id="loja"></section>
+<section class="tela fundo meio" id="cxa"><div class="cx" id="cxc"></div></section>
+<section class="tela meio" id="ad"><div><div class="vid"><h3>Anúncio de teste</h3><p>Aqui vai passar a propaganda de verdade</p></div><p id="adT"></p><button class="bt" id="adX"></button></div></section>
+<div id="aviso" role="status"></div></div>
+<script src="frutas.js"></script><script src="cidades.js"></script><script src="anuncio.js"></script><script src="jogo.js"></script></body></html>
